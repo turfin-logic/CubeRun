@@ -38,4 +38,5 @@ jobs:
         with:
           name: google-play-store-assets
           path: store_assets/PANORAMA_EDITION/
+          retention-days: 1
           if-no-files-found: error

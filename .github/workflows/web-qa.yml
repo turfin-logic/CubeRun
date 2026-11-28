@@ -37,4 +37,5 @@ jobs:
         with:
           name: qa-screenshot
           path: qa_screenshot.png
+          retention-days: 1
           if-no-files-found: ignore
