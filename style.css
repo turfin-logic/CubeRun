@@ -556,6 +556,69 @@ button, .hud-btn, .cyber-btn, .mode-nav-btn, .toggle-btn, .social-btn,
     transform: translateX(-50%) translateY(0);
 }
 
+/* ── Offline Gate Modal (Neon Cyberpunk) ───────────────────────────────── */
+#offline-gate-screen.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 60;
+    transition: none;
+}
+#offline-gate-screen .offline-gate-card {
+    width: min(92vw, 380px);
+    padding: 22px 20px;
+    border-radius: 12px;
+    background: rgba(10, 12, 24, 0.96);
+    border: 1.5px solid var(--neon-cyan, #00f3ff);
+    box-shadow: 0 0 28px rgba(0, 243, 255, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+#offline-gate-screen h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    color: var(--neon-pink, #ff0055);
+}
+.offline-gate-msg {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #d6e4ff;
+}
+.offline-gate-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#offline-gate-screen .cyber-btn {
+    width: 100%;
+    margin: 0;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+}
+#offline-gate-screen .offline-retry-btn {
+    background: var(--neon-cyan, #00f3ff);
+    color: #050712;
+    border-color: var(--neon-cyan, #00f3ff);
+    font-weight: 800;
+}
+#offline-gate-screen .offline-upgrade-btn {
+    background: linear-gradient(135deg, #ffd700, #ff9900);
+    color: #111;
+    border-color: #ffd700;
+    font-weight: 800;
+}
+#offline-gate-screen .offline-back-btn {
+    background: transparent;
+    color: #9aa7c2;
+    border-color: #4b556b;
+}
+
 /* ── HUD Event Ticker (in-game) ───────────────────────────────────────── */
 #hud-event-ticker {
     font-family: 'Space Mono', monospace;

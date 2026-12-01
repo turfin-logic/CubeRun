@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cuberun-v52';
+const CACHE_NAME = 'cuberun-v53';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -8,9 +8,9 @@ const ASSETS_TO_CACHE = [
     './version.json',
     './terms.html',
     './privacy.html',
-    './style.css?v=38',
-    './i18n.js?v=40',
-    './game.js?v=48',
+    './style.css?v=39',
+    './i18n.js?v=41',
+    './game.js?v=49',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',

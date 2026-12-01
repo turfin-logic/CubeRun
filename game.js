@@ -2308,7 +2308,50 @@ function resetGame() {
     canvas.classList.remove('aberration');
 }
 
+const MAX_OFFLINE_GRACE_RUNS = 2;
+const OFFLINE_RUNS_KEY = 'ndOfflineRuns';
+window.__ndOfflineGateInstalled = true;
+
+function showOfflineGate() {
+    cancelPendingInterstitial();
+    cancelReviveCountdown();
+    window._pendingRevive = false;
+    reviveRequestRunId = null;
+    cancelAnimationFrame(rafId);
+    stopDrone();
+    GAME_STATE = STATE.MENU;
+    hideAllScreens();
+    hideHUD();
+    document.getElementById('run-start-banner')?.classList.add('hidden');
+    canvas.classList.remove('aberration');
+    document.getElementById('game-container')?.classList.remove('glitch-shake', 'game-over-flash');
+    const upgBtn = document.getElementById('offline-upgrade-btn');
+    if (upgBtn) {
+        const canOfferUpgrade = !!(window.IS_APK && typeof RemoveAds !== 'undefined' && !RemoveAds.active());
+        upgBtn.style.display = canOfferUpgrade ? '' : 'none';
+    }
+    showScreen('offline-gate-screen');
+    startMenuLoop();
+}
+
 function startGame() {
+    const isPaid = (typeof RemoveAds !== 'undefined' && typeof RemoveAds.active === 'function' && RemoveAds.active());
+    const isOnline = (typeof navigator === 'undefined' || navigator.onLine !== false);
+    if (isPaid || isOnline) {
+        try { localStorage.setItem(OFFLINE_RUNS_KEY, '0'); } catch (e) {}
+    } else {
+        let used = 0;
+        try { used = parseInt(localStorage.getItem(OFFLINE_RUNS_KEY) || '0', 10) || 0; } catch (e) {}
+        if (used >= MAX_OFFLINE_GRACE_RUNS) {
+            showOfflineGate();
+            return false;
+        }
+        const next = used + 1;
+        try { localStorage.setItem(OFFLINE_RUNS_KEY, String(next)); } catch (e) {}
+        const left = MAX_OFFLINE_GRACE_RUNS - next;
+        showAdToast(tt('toast.offline_grace', 'Offline mode: {n} free run(s) left', { n: left }));
+    }
+
     activeRunId++;
     cancelPendingInterstitial();
     cancelReviveCountdown();
@@ -2442,6 +2485,25 @@ document.getElementById('tutorial-replay-btn')?.addEventListener('click', () => 
     showScreen('tutorial-screen');
 });
 document.getElementById('restart-btn')?.addEventListener('click', startGame);
+document.getElementById('offline-retry-btn')?.addEventListener('click', () => {
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+        hideScreen('offline-gate-screen');
+        startGame();
+    } else {
+        showAdToast(tt('offline.still_off', 'Still offline — check Wi-Fi or Data.'));
+    }
+});
+document.getElementById('offline-upgrade-btn')?.addEventListener('click', () => {
+    hideScreen('offline-gate-screen');
+    GAME_STATE = STATE.MENU;
+    if (typeof RemoveAds !== 'undefined') RemoveAds.syncUI();
+    showScreen('settings-screen');
+});
+document.getElementById('offline-back-btn')?.addEventListener('click', () => {
+    hideScreen('offline-gate-screen');
+    GAME_STATE = STATE.MENU;
+    showScreen('start-screen');
+});
 window.addEventListener('pointerdown', e=>{
     // Tester feedback: "tapping anywhere outside the overlay does nothing"
     // was annoying. On GAMEOVER the whole screen is the death screen, so
@@ -2508,6 +2570,12 @@ window.handleBackKey = function() {
     const tut = document.getElementById('tutorial-screen');
     if (tut && tut.classList.contains('active')) {
         hideScreen('tutorial-screen');
+        showScreen('start-screen');
+        return true;
+    }
+    const offlineGate = document.getElementById('offline-gate-screen');
+    if (offlineGate && offlineGate.classList.contains('active')) {
+        hideScreen('offline-gate-screen');
         showScreen('start-screen');
         return true;
     }

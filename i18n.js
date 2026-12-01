@@ -114,7 +114,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Tap to connect Google Play Games",
             "gpg.synced": "✔ Synced with Google Play Games",
             "gpg.hey": "Hey there, {n}",
-            "gpg.level": "Level {n}"
+            "gpg.level": "Level {n}",
+            "offline.title": "INTERNET REQUIRED",
+            "offline.msg": "Your 2 free offline runs are used up. Connect to Wi-Fi or Data to continue — or go Ad-Free for unlimited offline play!",
+            "offline.retry": "RETRY ONLINE",
+            "offline.upgrade": "GO AD-FREE",
+            "offline.still_off": "Still offline — check Wi-Fi or Data.",
+            "toast.offline_grace": "Offline mode: {n} free run(s) left"
         },
 
         es: {
@@ -224,7 +230,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Toca para conectar Google Play Games",
             "gpg.synced": "✔ Sincronizado con Google Play Games",
             "gpg.hey": "Hola, {n}",
-            "gpg.level": "Nivel {n}"
+            "gpg.level": "Nivel {n}",
+            "offline.title": "INTERNET NECESARIO",
+            "offline.msg": "Usaste tus 2 partidas sin conexión gratis. Conéctate a Wi-Fi o datos para continuar — o hazte Sin Anuncios para jugar offline sin límites!",
+            "offline.retry": "REINTENTAR",
+            "offline.upgrade": "QUITAR ANUNCIOS",
+            "offline.still_off": "Sigues sin conexión — revisa tu Wi-Fi o datos.",
+            "toast.offline_grace": "Modo sin conexión: {n} partida(s) gratis restante(s)"
         },
 
         pt: {
@@ -334,7 +346,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Toque para conectar o Google Play Games",
             "gpg.synced": "✔ Sincronizado com o Google Play Games",
             "gpg.hey": "Olá, {n}",
-            "gpg.level": "Nível {n}"
+            "gpg.level": "Nível {n}",
+            "offline.title": "INTERNET NECESSÁRIA",
+            "offline.msg": "Suas 2 partidas offline grátis acabaram. Conecte-se ao Wi-Fi ou dados para continuar — ou remova anúncios para jogar offline sem limites!",
+            "offline.retry": "TENTAR NOVAMENTE",
+            "offline.upgrade": "REMOVER ANÚNCIOS",
+            "offline.still_off": "Ainda offline — verifique seu Wi-Fi ou dados.",
+            "toast.offline_grace": "Modo offline: {n} partida(s) grátis restante(s)"
         },
 
         fr: {
@@ -444,7 +462,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Touche pour connecter Google Play Games",
             "gpg.synced": "✔ Synchronisé avec Google Play Games",
             "gpg.hey": "Salut, {n}",
-            "gpg.level": "Niveau {n}"
+            "gpg.level": "Niveau {n}",
+            "offline.title": "CONNEXION REQUISE",
+            "offline.msg": "Vos 2 parties hors ligne gratuites sont épuisées. Connectez-vous au Wi-Fi ou aux données mobiles pour continuer — ou passez Sans Pub pour jouer hors ligne sans limite !",
+            "offline.retry": "RÉESSAYER",
+            "offline.upgrade": "SANS PUB",
+            "offline.still_off": "Toujours hors ligne — vérifiez le Wi-Fi ou les données.",
+            "toast.offline_grace": "Hors ligne : {n} partie(s) gratuite(s) restante(s)"
         },
 
         de: {
@@ -554,7 +578,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Tippe, um Google Play Games zu verbinden",
             "gpg.synced": "✔ Mit Google Play Games synchronisiert",
             "gpg.hey": "Hallo, {n}",
-            "gpg.level": "Level {n}"
+            "gpg.level": "Level {n}",
+            "offline.title": "INTERNET ERFORDERLICH",
+            "offline.msg": "Deine 2 kostenlosen Offline-Läufe sind aufgebraucht. Verbinde dich mit WLAN oder Mobilfunk — oder werde Werbefrei für unbegrenztes Offline-Spielen!",
+            "offline.retry": "ERNEUT VERSUCHEN",
+            "offline.upgrade": "WERBEFREI",
+            "offline.still_off": "Noch offline — prüfe WLAN oder Mobilfunk.",
+            "toast.offline_grace": "Offline-Modus: noch {n} Gratis-Lauf/-Läufe"
         },
 
         it: {
@@ -664,7 +694,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Tocca per connettere Google Play Games",
             "gpg.synced": "✔ Sincronizzato con Google Play Games",
             "gpg.hey": "Ciao, {n}",
-            "gpg.level": "Livello {n}"
+            "gpg.level": "Livello {n}",
+            "offline.title": "CONNESSIONE RICHIESTA",
+            "offline.msg": "Le tue 2 partite offline gratis sono finite. Connettiti a Wi-Fi o dati per continuare — o passa a Senza Pubblicità per giocare offline senza limiti!",
+            "offline.retry": "RIPROVA",
+            "offline.upgrade": "SENZA PUBBLICITÀ",
+            "offline.still_off": "Ancora offline — controlla Wi-Fi o dati.",
+            "toast.offline_grace": "Modalità offline: {n} partita/e gratis rimasta/e"
         },
 
         ru: {
@@ -774,7 +810,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Тапни, чтобы подключить Google Play Games",
             "gpg.synced": "✔ Синхронизировано с Google Play Games",
             "gpg.hey": "Привет, {n}",
-            "gpg.level": "Уровень {n}"
+            "gpg.level": "Уровень {n}",
+            "offline.title": "НУЖЕН ИНТЕРНЕТ",
+            "offline.msg": "2 бесплатные игры без сети закончились. Подключите Wi-Fi или мобильный интернет — или отключите рекламу для безлимитной игры оффлайн!",
+            "offline.retry": "ПОВТОРИТЬ",
+            "offline.upgrade": "БЕЗ РЕКЛАМЫ",
+            "offline.still_off": "Всё ещё нет сети — проверьте Wi-Fi или данные.",
+            "toast.offline_grace": "Оффлайн-режим: осталось {n} беспл. игр(ы)"
         },
 
         tr: {
@@ -884,7 +926,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Google Play Games'e bağlanmak için dokun",
             "gpg.synced": "✔ Google Play Games ile eşitlendi",
             "gpg.hey": "Merhaba, {n}",
-            "gpg.level": "Seviye {n}"
+            "gpg.level": "Seviye {n}",
+            "offline.title": "İNTERNET GEREKLİ",
+            "offline.msg": "2 ücretsiz çevrimdışı oyununuz doldu. Devam etmek için Wi-Fi veya mobil veriye bağlanın — ya da sınırsız çevrimdışı oyun için Reklamsız yükseltin!",
+            "offline.retry": "TEKRAR DENE",
+            "offline.upgrade": "REKLAMSIZ OL",
+            "offline.still_off": "Hâlâ çevrimdışı — Wi-Fi veya veriyi kontrol edin.",
+            "toast.offline_grace": "Çevrimdışı mod: {n} ücretsiz oyun kaldı"
         },
 
         id: {
@@ -994,7 +1042,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Ketuk untuk menyambungkan Google Play Games",
             "gpg.synced": "✔ Tersinkron dengan Google Play Games",
             "gpg.hey": "Hai, {n}",
-            "gpg.level": "Level {n}"
+            "gpg.level": "Level {n}",
+            "offline.title": "BUTUH INTERNET",
+            "offline.msg": "2 main offline gratis kamu sudah habis. Hubungkan ke Wi-Fi atau data seluler untuk lanjut — atau bebas iklan untuk main offline tanpa batas!",
+            "offline.retry": "COBA LAGI",
+            "offline.upgrade": "BEBAS IKLAN",
+            "offline.still_off": "Masih offline — cek Wi-Fi atau data seluler.",
+            "toast.offline_grace": "Mode offline: sisa {n} main gratis"
         },
 
         ar: {
@@ -1104,7 +1158,13 @@ const I18n = (function () {
             "gpg.tap_connect": "المس للاتصال بـ Google Play Games",
             "gpg.synced": "✔ تمت المزامنة مع Google Play Games",
             "gpg.hey": "مرحبًا، {n}",
-            "gpg.level": "المستوى {n}"
+            "gpg.level": "المستوى {n}",
+            "offline.title": "الاتصال بالإنترنت مطلوب",
+            "offline.msg": "انتهت محاولتا اللعب المجاني بدون إنترنت. اتصل بـ Wi-Fi أو البيانات للمتابعة — أو أزل الإعلانات للعب بلا إنترنت بلا حدود!",
+            "offline.retry": "إعادة المحاولة",
+            "offline.upgrade": "إزالة الإعلانات",
+            "offline.still_off": "لا يزال بدون اتصال — تحقق من Wi-Fi أو البيانات.",
+            "toast.offline_grace": "وضع دون اتصال: متبقي {n} لعب مجاني"
         },
 
         th: {
@@ -1214,7 +1274,13 @@ const I18n = (function () {
             "gpg.tap_connect": "แตะเพื่อเชื่อมต่อ Google Play Games",
             "gpg.synced": "✔ ซิงก์กับ Google Play Games แล้ว",
             "gpg.hey": "สวัสดี, {n}",
-            "gpg.level": "เลเวล {n}"
+            "gpg.level": "เลเวล {n}",
+            "offline.title": "ต้องใช้อินเทอร์เน็ต",
+            "offline.msg": "ใช้สิทธิ์เล่นออฟไลน์ฟรีครบ 2 ครั้งแล้ว เชื่อมต่อ Wi-Fi หรือเน็ตมือถือเพื่อเล่นต่อ — หรือปลดล็อกไร้โฆษณาเพื่อเล่นออฟไลน์ไม่จำกัด!",
+            "offline.retry": "ลองอีกครั้ง",
+            "offline.upgrade": "ปิดโฆษณา",
+            "offline.still_off": "ยังออฟไลน์อยู่ — โปรดตรวจสอบ Wi-Fi หรือเน็ตมือถือ",
+            "toast.offline_grace": "โหมดออฟไลน์: เล่นฟรีเหลือ {n} ครั้ง"
         },
 
         vi: {
@@ -1324,7 +1390,13 @@ const I18n = (function () {
             "gpg.tap_connect": "Chạm để kết nối Google Play Games",
             "gpg.synced": "✔ Đã đồng bộ với Google Play Games",
             "gpg.hey": "Chào, {n}",
-            "gpg.level": "Cấp {n}"
+            "gpg.level": "Cấp {n}",
+            "offline.title": "CẦN CÓ INTERNET",
+            "offline.msg": "Bạn đã dùng hết 2 lượt chơi ngoại tuyến miễn phí. Kết nối Wi-Fi hoặc dữ liệu để tiếp tục — hoặc gỡ quảng cáo để chơi ngoại tuyến không giới hạn!",
+            "offline.retry": "THỬ LẠI",
+            "offline.upgrade": "GỠ QUẢNG CÁO",
+            "offline.still_off": "Vẫn ngoại tuyến — hãy kiểm tra Wi-Fi hoặc dữ liệu.",
+            "toast.offline_grace": "Ngoại tuyến: còn {n} lượt miễn phí"
         },
 
         ja: {
@@ -1434,7 +1506,13 @@ const I18n = (function () {
             "gpg.tap_connect": "タップしてGoogle Play Gamesに接続",
             "gpg.synced": "✔ Google Play Gamesと同期済み",
             "gpg.hey": "やあ、{n}",
-            "gpg.level": "レベル {n}"
+            "gpg.level": "レベル {n}",
+            "offline.title": "インターネット接続が必要です",
+            "offline.msg": "無料オフラインプレイ2回を使い切りました。Wi-Fiまたは通信に接続するか、広告削除で無制限にオフラインプレイしましょう！",
+            "offline.retry": "再試行",
+            "offline.upgrade": "広告を削除",
+            "offline.still_off": "まだオフラインです — Wi-Fiまたは通信をご確認ください。",
+            "toast.offline_grace": "オフライン: 無料プレイ残り{n}回"
         },
 
         ko: {
@@ -1544,7 +1622,13 @@ const I18n = (function () {
             "gpg.tap_connect": "탭해서 Google Play Games에 연결",
             "gpg.synced": "✔ Google Play Games와 동기화됨",
             "gpg.hey": "안녕, {n}",
-            "gpg.level": "레벨 {n}"
+            "gpg.level": "레벨 {n}",
+            "offline.title": "인터넷 연결 필요",
+            "offline.msg": "무료 오프라인 플레이 2회를 모두 사용했습니다. 계속하려면 Wi-Fi 또는 데이터를 연결하거나, 광고 제거로 무제한 오프라인 플레이를 즐기세요!",
+            "offline.retry": "다시 시도",
+            "offline.upgrade": "광고 제거",
+            "offline.still_off": "아직 오프라인 상태입니다 — Wi-Fi 또는 데이터를 확인하세요.",
+            "toast.offline_grace": "오프라인 모드: 무료 플레이 {n}회 남음"
         },
 
         zh_CN: {
@@ -1654,7 +1738,13 @@ const I18n = (function () {
             "gpg.tap_connect": "点击连接 Google Play Games",
             "gpg.synced": "✔ 已与 Google Play Games 同步",
             "gpg.hey": "你好，{n}",
-            "gpg.level": "等级 {n}"
+            "gpg.level": "等级 {n}",
+            "offline.title": "需要网络连接",
+            "offline.msg": "2次免费离线游玩已用完。请连接 Wi-Fi 或移动数据继续——或升级免广告畅享无限离线游玩！",
+            "offline.retry": "重试",
+            "offline.upgrade": "去除广告",
+            "offline.still_off": "仍处于离线状态 — 请检查 Wi-Fi 或移动数据。",
+            "toast.offline_grace": "离线模式：还剩 {n} 次免费游玩"
         },
 
         zh_TW: {
@@ -1764,7 +1854,13 @@ const I18n = (function () {
             "gpg.tap_connect": "點擊連接 Google Play Games",
             "gpg.synced": "✔ 已與 Google Play Games 同步",
             "gpg.hey": "哈囉，{n}",
-            "gpg.level": "等級 {n}"
+            "gpg.level": "等級 {n}",
+            "offline.title": "需要網路連線",
+            "offline.msg": "2次免費離線遊玩已用完。請連接 Wi-Fi 或行動數據繼續——或升級免廣告暢享無限離線遊玩！",
+            "offline.retry": "重試",
+            "offline.upgrade": "移除廣告",
+            "offline.still_off": "仍處於離線狀態 — 請檢查 Wi-Fi 或行動數據。",
+            "toast.offline_grace": "離線模式：還剩 {n} 次免費遊玩"
         }
     };
 

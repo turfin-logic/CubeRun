@@ -23,7 +23,7 @@
     <meta property="twitter:description" content="Sensory overload is here. Are you ready to drift?">
     <meta property="twitter:image" content="https://turfin-logic.github.io/CubeRun/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="style.css?v=39">
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
@@ -306,6 +306,19 @@
                 <button class="cyber-btn" id="achievements-back-btn" data-i18n="ui.back">BACK</button>
             </div>
 
+            <!-- Offline Gate Screen (2 free offline grace runs -> internet required unless Ad-Free) -->
+            <div id="offline-gate-screen" class="screen">
+                <div class="offline-gate-card">
+                    <h2 class="cyber-text" data-i18n="offline.title">INTERNET REQUIRED</h2>
+                    <p id="offline-gate-msg" class="offline-gate-msg" data-i18n="offline.msg">Your 2 free offline runs are used up. Connect to Wi-Fi or Data to continue — or go Ad-Free for unlimited offline play!</p>
+                    <div class="offline-gate-actions">
+                        <button class="cyber-btn offline-retry-btn" id="offline-retry-btn" type="button" data-i18n="offline.retry">RETRY ONLINE</button>
+                        <button class="cyber-btn offline-upgrade-btn" id="offline-upgrade-btn" type="button" style="display:none;" data-i18n="offline.upgrade">GO AD-FREE</button>
+                        <button class="cyber-btn offline-back-btn" id="offline-back-btn" type="button" data-i18n="ui.back">BACK</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Ad Toast -->
             <div id="ad-toast" class="ad-toast"></div>
 
@@ -313,7 +326,7 @@
         <div id="run-start-banner" class="hidden"><span data-i18n="ui.tap_to_start">▶ TAP TO START</span></div>
     </div><!-- end game-container -->
 
-    <script src="i18n.js?v=40"></script>
-    <script src="game.js?v=48"></script>
+    <script src="i18n.js?v=41"></script>
+    <script src="game.js?v=49"></script>
 </body>
 </html>
