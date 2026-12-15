@@ -2548,6 +2548,43 @@ document.getElementById('settings-back-btn')?.addEventListener('click', ()=>{
     else showScreen('start-screen');
 });
 
+window.onPrivacyOptionsStatus = function(required) {
+    const btn = document.getElementById('privacy-choices-btn');
+    const sep = document.getElementById('privacy-choices-sep');
+    const show = !!required;
+    if (btn) btn.style.display = show ? '' : 'none';
+    if (sep) sep.style.display = show ? '' : 'none';
+};
+document.getElementById('privacy-choices-btn')?.addEventListener('click', ()=>{
+    if (window.GameChannel) {
+        try { window.GameChannel.postMessage('showPrivacyOptions'); } catch (e) {}
+    }
+});
+
+(function initWebConsentBanner(){
+    if (window.IS_APK === true || window.AdChannel || window.GameChannel || location.protocol === 'file:') return;
+    const bar = document.getElementById('web-consent-banner');
+    if (!bar) return;
+    let saved = null;
+    try { saved = localStorage.getItem('crWebConsent'); } catch (e) {}
+    if (saved === 'granted' || saved === 'denied') return;
+    bar.style.display = 'flex';
+    const applyChoice = (status) => {
+        try { localStorage.setItem('crWebConsent', status); } catch (e) {}
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                ad_storage: status,
+                ad_user_data: status,
+                ad_personalization: status,
+                analytics_storage: status
+            });
+        }
+        bar.style.display = 'none';
+    };
+    document.getElementById('web-consent-accept')?.addEventListener('click', () => applyChoice('granted'));
+    document.getElementById('web-consent-essential')?.addEventListener('click', () => applyChoice('denied'));
+})();
+
 // Native Android back key integration (called by Flutter wrapper)
 let lastBackKeyAt = 0;
 window.handleBackKey = function() {

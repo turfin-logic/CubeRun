@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Consent Mode v2 default before Google Tag Manager (Web only; Android uses UMP) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        (function(){
+            var granted = false;
+            try { granted = localStorage.getItem('crWebConsent') === 'granted'; } catch (e) {}
+            gtag('consent', 'default', {
+                'ad_storage': granted ? 'granted' : 'denied',
+                'ad_user_data': granted ? 'granted' : 'denied',
+                'ad_personalization': granted ? 'granted' : 'denied',
+                'analytics_storage': granted ? 'granted' : 'denied',
+                'wait_for_update': 500
+            });
+        })();
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -23,7 +39,7 @@
     <meta property="twitter:description" content="Sensory overload is here. Are you ready to drift?">
     <meta property="twitter:image" content="https://turfin-logic.github.io/CubeRun/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=39">
+    <link rel="stylesheet" href="style.css?v=40">
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
@@ -243,6 +259,8 @@
                     <a href="privacy.html" rel="noopener" data-i18n="ui.privacy">PRIVACY</a>
                     <span>•</span>
                     <a href="terms.html" rel="noopener" data-i18n="ui.terms">TERMS</a>
+                    <span id="privacy-choices-sep" style="display:none;">•</span>
+                    <button id="privacy-choices-btn" class="legal-link-btn" type="button" style="display:none;" data-i18n="ui.privacy_choices">PRIVACY CHOICES</button>
                 </div>
             </div>
 
@@ -324,9 +342,16 @@
 
         </div><!-- end ui-layer -->
         <div id="run-start-banner" class="hidden"><span data-i18n="ui.tap_to_start">▶ TAP TO START</span></div>
+        <div id="web-consent-banner" class="web-consent-banner apk-only" style="display:none;" role="dialog" aria-label="Cookie consent">
+            <span class="web-consent-text" data-i18n="ui.consent_msg">We use cookies for analytics and web ads.</span>
+            <div class="web-consent-actions">
+                <button id="web-consent-essential" class="web-consent-btn muted" type="button" data-i18n="ui.consent_essential">ESSENTIAL ONLY</button>
+                <button id="web-consent-accept" class="web-consent-btn accept" type="button" data-i18n="ui.consent_accept">ACCEPT</button>
+            </div>
+        </div>
     </div><!-- end game-container -->
 
-    <script src="i18n.js?v=41"></script>
-    <script src="game.js?v=49"></script>
+    <script src="i18n.js?v=42"></script>
+    <script src="game.js?v=50"></script>
 </body>
 </html>

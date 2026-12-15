@@ -84,7 +84,7 @@
           </tr>
           <tr>
             <td><strong>Android App Wrapper</strong></td>
-            <td>Version check against <code>version.json</code>, native Google Play Services SDK integrations below, and opening external Play Store/Legal links in your browser.</td>
+            <td>Version check against <code>version.json</code>, Google Play In-App Review prompt API (<code>crReviewAsked</code>), native Google SDK bridges below, and opening external Play Store/Legal links in your browser.</td>
             <td>Processed locally on device and transmitted only to GitHub Pages (static JSON/web assets) or Google SDKs.</td>
           </tr>
           <tr>
@@ -134,17 +134,17 @@
       <h3>4.3 Opt-Out &amp; Consent Scope</h3>
       <ul>
         <li><strong>Android Device Controls:</strong> Reset or delete your Advertising ID or opt out of Ads Personalization in Android <em>Settings &rarr; Google &rarr; Ads</em>.</li>
-        <li><strong>Consent Withdrawals:</strong> Where UMP applies on Android, consent is requested before personalized ad initialization (a dedicated in-app Settings "Privacy Choices" re-open control is planned in an upcoming app update).</li>
-        <li><strong>Remove Ads Clarification:</strong> Purchasing <strong>AD-LITE</strong> or <strong>VIP AD-FREE</strong> removes targeted ad formats inside the app as set out in Section 5, but does not replace web cookie/analytics consent choices or erase billing records held by Google Play.</li>
+        <li><strong>Consent Withdrawals:</strong> Where UMP applies on Android, ad requests wait until UMP consent status confirms eligibility (<code>canRequestAds</code>), and you can update or withdraw ad consent anytime via <strong>Settings &rarr; Privacy Choices</strong> (shown automatically in covered regions such as the EEA/UK and applicable US states).</li>
+        <li><strong>Remove Ads Clarification:</strong> Purchasing <strong>AD-LITE</strong> or <strong>VIP AD-FREE</strong> inside the Android app removes all specified ad formats (both personalized and non-personalized) as set out in Section 5, but applies only to the Android app (not web browser GameDistribution sessions) and does not erase billing records held by Google Play.</li>
       </ul>
     </section>
 
     <section id="s5">
       <h2>5. Google Play Billing &amp; One-Time Upgrades (AD-LITE &amp; VIP AD-FREE)</h2>
-      <p>Cube Run offers two optional <strong>one-time, non-consumable</strong> upgrades handled by Google Play Billing (no subscriptions):</p>
+      <p>Cube Run offers two optional <strong>one-time, non-consumable</strong> upgrades in the Android app handled by Google Play Billing (no subscriptions):</p>
       <ul>
-        <li><strong>AD-LITE (<code>remove_ads</code>):</strong> Permanently removes forced Banner, Interstitial, and App Open ads and unlocks unlimited offline play. Optional Rewarded Video ads (Revive and 2x Score) remain available.</li>
-        <li><strong>VIP AD-FREE (<code>remove_all_ads</code>):</strong> Permanently removes all advertising (Banner, Interstitial, App Open, and Rewarded Video ads), grants 1 free Revive and 1 free 2x Score per run, and unlocks unlimited offline play.</li>
+        <li><strong>AD-LITE (<code>remove_ads</code>):</strong> Permanently removes forced Banner, Interstitial, and App Open ads in the Android app and unlocks unlimited offline play. Optional Rewarded Video ads (Revive when score &ge; 30 and 2x Score when score &ge; 50) remain available.</li>
+        <li><strong>VIP AD-FREE (<code>remove_all_ads</code>):</strong> Permanently removes all advertising in the Android app (Banner, Interstitial, App Open, and Rewarded Video ads), grants 1 free Revive (when score &ge; 30) and 1 free 2x Score (when score &ge; 50) per run, and unlocks unlimited offline play.</li>
       </ul>
       <p>We never see or store card or banking credentials. During purchase verification, acknowledgement (<code>completePurchase</code>), and restoration (<code>restorePurchases</code> / <code>queryPastPurchases</code>), the Android app reads Google Play's verification payload (including <code>productID</code>, status, and client <code>purchaseToken</code> / <code>orderId</code> metadata) locally on your device strictly to unlock and preserve entitlements across reinstalls.</p>
     </section>
@@ -162,8 +162,9 @@
     <section id="s7">
       <h2>7. Google Tag Manager, Web Fonts &amp; Other Network Requests</h2>
       <ul>
-        <li><strong>Google Tag Manager (Web):</strong> Both the hosted web version and bundled HTML load GTM container <code>GTM-WDLK97FW</code> on page load, receiving <code>gtm.js</code> page-load events and <code>js_error</code> runtime details (message, script URL, line number). GTM is a tag container that may fire configured analytics tags (such as Google Analytics) according to container settings. <em>Current Status:</em> The web page does not yet implement a pre-load Consent Mode v2 cookie banner; EEA/UK/strict-opt-in web users can disable non-essential browser cookies until Consent Mode v2 is deployed.</li>
-        <li><strong>Crash Reporting:</strong> Cube Run does <strong>not</strong> include Firebase Crashlytics, Sentry, or any separate Android crash SDK.</li>
+        <li><strong>Google Tag Manager (Web):</strong> The hosted web version loads GTM container <code>GTM-WDLK97FW</code> with Google Consent Mode v2 defaults set to <code>denied</code> (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, <code>analytics_storage</code>) until a web visitor chooses "Accept" on the web cookie banner, receiving <code>gtm.js</code> page-load events and <code>js_error</code> telemetry (message, script URL, line number).</li>
+        <li><strong>Crash Reporting &amp; Reviews:</strong> Cube Run does <strong>not</strong> include Firebase Crashlytics or Sentry. Android uses the official Google Play In-App Review API (capped locally via <code>crReviewAsked</code>).</li>
+        <li><strong>Android Permissions:</strong> Declares <code>INTERNET</code> and <code>VIBRATE</code>, plus standard Google Play Billing / AdMob merged permissions (<code>AD_ID</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_ADSERVICES_*</code>).</li>
         <li><strong>Fonts &amp; Update Check:</strong> Loads fonts from <code>fonts.googleapis.com</code> and checks <code>version.json</code> on GitHub Pages for Android update prompts.</li>
         <li><strong>Regional Selector (Legal Pages Only):</strong> Uses local browser timezone/locale hints purely on-device (plus manual selection in <code>localStorage</code>) with zero external Geo-IP requests, zero GPS, and zero tracking.</li>
         <li><strong>External Links:</strong> Play Store buttons (for Cube Run or Mangaverse) open external links governed by Google's policies.</li>
