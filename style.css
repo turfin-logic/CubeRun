@@ -2156,6 +2156,9 @@ body.touch-device .retry-hint {
     border-color: #00f3ff;
     color: #050712;
 }
+body.has-web-consent #start-screen {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+}
 
 /* ─── 2x SCORE button (game-over, Voodoo-style rewarded offer) ─────── */
 #double-score-btn {

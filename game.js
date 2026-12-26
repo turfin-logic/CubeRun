@@ -2569,6 +2569,7 @@ document.getElementById('privacy-choices-btn')?.addEventListener('click', ()=>{
     try { saved = localStorage.getItem('crWebConsent'); } catch (e) {}
     if (saved === 'granted' || saved === 'denied') return;
     bar.style.display = 'flex';
+    document.body.classList.add('has-web-consent');
     const applyChoice = (status) => {
         try { localStorage.setItem('crWebConsent', status); } catch (e) {}
         if (typeof window.gtag === 'function') {
@@ -2580,6 +2581,7 @@ document.getElementById('privacy-choices-btn')?.addEventListener('click', ()=>{
             });
         }
         bar.style.display = 'none';
+        document.body.classList.remove('has-web-consent');
     };
     document.getElementById('web-consent-accept')?.addEventListener('click', () => applyChoice('granted'));
     document.getElementById('web-consent-essential')?.addEventListener('click', () => applyChoice('denied'));

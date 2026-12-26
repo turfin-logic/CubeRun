@@ -57,7 +57,7 @@ try {
   );
   check('Game JS bridge globals live', jsOk);
 
-  // 4. Achievements screen: 9 awards rendered
+  // 4. Achievements screen: 9 awards rendered (also verifies consent banner does not block bottom dock)
   await page.click('#menu-achievements-btn');
   await page.waitForTimeout(400);
   const awardCount = await page.locator('#awards-grid .award').count();
@@ -69,6 +69,13 @@ try {
   check('Statistics panel present', statsOk);
   await page.click('#achievements-back-btn');
   await page.waitForTimeout(300);
+
+  // Dismiss web cookie consent banner if shown before gameplay clicks
+  const consentAccept = page.locator('#web-consent-accept');
+  if (await consentAccept.isVisible().catch(() => false)) {
+    await consentAccept.click();
+    await page.waitForTimeout(200);
+  }
 
   // 5. Real gameplay: switch to LASER (guaranteed beams → death), start
   await page.click('.mode-card[data-mode="LASER"]');
